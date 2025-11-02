@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnitPin - Сообщество вязальщиц</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/calculator.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="header-container">
+           <a href="#" class="logo">
+    <img src="images/logo.jpg" alt="YarnPinterest" class="logo-img">
+    <span class="logo-text">YarnPinterest</span>
+</a>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Искать идеи для вязания">
+            </div>
+            
+            <div class="nav-icons">
+                <div class="nav-icon" id="homeBtn">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-icon" id="savedPinsBtn">
+                    <i class="fas fa-bookmark"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="user-menu">
+                    <div class="profile-img" id="userAvatar">Г</div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info-dropdown">
+                            <div class="user-avatar-dropdown" id="userAvatarDropdown">Г</div>
+                            <div class="user-details">
+                                <div class="user-name-dropdown" id="userNameDropdown">Гость</div>
+                                <div class="user-email-dropdown" id="userEmailDropdown">guest@example.com</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-user"></i> Мой профиль
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-bookmark"></i> Мои сохранения
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Настройки
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Выйти
+                        </button>
+                    </div>
+                </div>
+                <button class="auth-btn" id="authBtn">Войти</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="categories">
+            <div class="category active" data-category="all">Все</div>
+            <div class="category" data-category="sweater">Свитера</div>
+            <div class="category" data-category="amigurumi">Игрушки амигуруми</div>
+            <div class="category" data-category="scarf">Шарфы и снуды</div>
+            <div class="category" data-category="socks">Носки</div>
+            <div class="category" data-category="hat">Шапки</div>
+            <div class="category" data-category="blanket">Пледы</div>
+            <div class="category" data-category="home">Для дома</div>
+            <div class="category" data-category="knitting">Спицы</div>
+            <div class="category" data-category="crochet">Крючок</div>
+            <div class="category" data-category="patterns">Узоры</div>
+        </div>
+
+        <!-- Сетка карточек -->
+        <div class="pins-grid" id="pinsGrid">
+            <!-- Карточки будут добавлены через JavaScript -->
+        </div>
+
+        <!-- Сохраненные пины -->
+        <div class="saved-section" id="savedSection" style="display: none;">
+            <h2 class="section-title">Мои сохраненные пины</h2>
+            <div class="pins-grid" id="savedPinsGrid">
+                <!-- Сохраненные пины будут добавлены через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка калькулятора -->
+    <div class="calculator-btn" id="calculatorBtn">
+        <i class="fas fa-calculator"></i>
+    </div>
+
+    <!-- Панель калькулятора -->
+    <div class="calculator-panel" id="calculatorPanel">
+        <div class="calculator-header">
+            <div class="calculator-title">
+                <i class="fas fa-calculator"></i> Калькулятор петель
+            </div>
+            <button class="close-calculator" id="closeCalculator">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="calculator-tabs">
+            <div class="calculator-tab active" data-tab="stitches">Петли</div>
+            <div class="calculator-tab" data-tab="rows">Ряды</div>
+            <div class="calculator-tab" data-tab="yarn">Пряжа</div>
+        </div>
+        
+        <div class="calculator-content">
+            <!-- Калькулятор петель -->
+            <div class="calculator-section active" id="stitches-section">
+                <div class="form-group">
+                    <label for="sample-width">Ширина образца (см)</label>
+                    <input type="number" id="sample-width" placeholder="Например, 10">
+                </div>
+                <div class="form-group">
+                    <label for="sample-stitches">Количество петель в образце</label>
+                    <input type="number" id="sample-stitches" placeholder="Например, 20">
+                </div>
+                <div class="form-group">
+                    <label for="desired-width">Желаемая ширина изделия (см)</label>
+                    <input type="number" id="desired-width" placeholder="Например, 50">
+                </div>
+                <button class="calc-btn" id="calculate-btn">Рассчитать петли</button>
+                <div class="result" id="stitches-result">
+                    <h4>Результат:</h4>
+                    <p id="stitches-count"></p>
+                </div>
+            </div>
+            
+            <!-- Калькулятор рядов -->
+            <div class="calculator-section" id="rows-section">
+                <div class="form-group">
+                    <label for="sample-height">Высота образца (см)</label>
+                    <input type="number" id="sample-height" placeholder="Например, 10">
+                </div>
+                <div class="form-group">
+                    <label for="sample-rows">Количество рядов в образец</label>
+                    <input type="number" id="sample-rows" placeholder="Например, 30">
+                </div>
+                <div class="form-group">
+                    <label for="desired-height">Желаемая высота изделия (см)</label>
+                    <input type="number" id="desired-height" placeholder="Например, 60">
+                </div>
+                <button class="calc-btn" id="calculate-rows-btn">Рассчитать ряды</button>
+                <div class="result" id="rows-result">
+                    <h4>Результат:</h4>
+                    <p id="rows-count"></p>
+                </div>
+            </div>
+            
+            <!-- Калькулятор пряжи -->
+            <div class="calculator-section" id="yarn-section">
+                <div class="form-group">
+                    <label for="yarn-length">Длина пряжи в мотке (метры)</label>
+                    <input type="number" id="yarn-length" placeholder="Например, 150">
+                </div>
+                <div class="form-group">
+                    <label for="yarn-weight">Вес мотка (граммы)</label>
+                    <input type="number" id="yarn-weight" placeholder="Например, 100">
+                </div>
+                <div class="form-group">
+                    <label for="project-weight">Ожидаемый вес проекта (граммы)</label>
+                    <input type="number" id="project-weight" placeholder="Например, 400">
+                </div>
+                <button class="calc-btn" id="calculate-yarn-btn">Рассчитать пряжу</button>
+                <div class="result" id="yarn-result">
+                    <h4>Результат:</h4>
+                    <p id="yarn-count"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно авторизации -->
+    <div class="modal auth-modal" id="authModal">
+        <div class="auth-modal-content">
+            <div class="close-modal" id="closeAuthModal">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Вход</div>
+                <div class="auth-tab" data-tab="register">Регистрация</div>
+            </div>
+            
+            <div class="auth-forms">
+                <!-- Форма входа -->
+                <form class="auth-form active" id="loginForm">
+                    <h3>Войдите в аккаунт</h3>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Ваш email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="Ваш пароль" required>
+                    </div>
+                    <button type="submit" class="auth-submit-btn">Войти</button>
+                    <div class="auth-divider">или</div>
+                    <button type="button" class="auth-demo-btn" id="demoLoginBtn">
+                        Войти как демо-пользователь
+                    </button>
+                </form>
+                
+                <!-- Форма регистрации -->
+                <form class="auth-form" id="registerForm">
+                    <h3>Создайте аккаунт</h3>
+                    <div class="form-group">
+                        <label for="registerName">Имя</label>
+                        <input type="text" id="registerName" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="Ваш email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль</label>
+                        <input type="password" id="registerPassword" placeholder="Придумайте пароль" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Подтвердите пароль</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="Повторите пароль" required>
+                    </div>
+                    <button type="submit" class="auth-submit-btn">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно пина -->
+    <div class="modal" id="pinModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-image" id="modalImage">
+                <!-- Изображение будет добавлено через JavaScript -->
+            </div>
+            <div class="modal-info">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-meta">
+                    <span><i class="fas fa-user"></i> <span id="modalAuthor"></span></span>
+                    <span><i class="fas fa-eye"></i> <span id="modalViews"></span></span>
+                    <span><i class="fas fa-heart"></i> <span id="modalLikes"></span></span>
+                </div>
+                <div class="modal-tags" id="modalTags">
+                    <!-- Теги будут добавлены через JavaScript -->
+                </div>
+                <button class="save-btn" id="modalSaveBtn">
+                    <i class="far fa-bookmark"></i> Сохранить
+                </button>
+                <button class="save-btn saved" id="modalUnsaveBtn" style="display: none;">
+                    <i class="fas fa-bookmark"></i> Удалить из сохраненных
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/pins-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
